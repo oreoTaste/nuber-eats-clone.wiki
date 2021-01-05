@@ -1,15 +1,20 @@
 ## 0. nest.cli 설치
 ```
-npm i -g @nestjs/cli
+$ npm i -g @nestjs/cli
 ```
 
-## 1. class-validator, class-transformer 설치 및 적용
+## 1. graphql 설치
+```
+$ npm i @nestjs/graphql graphql-tools graphql apollo-server-express
+```
+
+## 2. class-validator, class-transformer 설치 및 적용
 * 타입의 유효성 검사 : class-validator
 * 타입 자동 변환 기능 : class-transformer
 
 #### 설치방법
 ```
-npm i --save class-validator class-transformer
+$ npm i --save class-validator class-transformer
 ```
 #### 적용방법 1 (entity에 적용)
 ``` typescript
@@ -34,10 +39,10 @@ app.useGlobalPipes(new ValidationPipe({
 }));
 ```
 
-## 2. mapped-types 설치 및 적용
+## 3. mapped-types 설치 및 적용
 #### 설치방법
 ```
-npm i @nestjs/mapped-types
+$ npm i @nestjs/mapped-types
 ```
 #### 적용방법 1 (PartialType 사용례 : 신규 entity 작성시에 적용)
 ``` typescript
