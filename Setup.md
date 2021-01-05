@@ -1,3 +1,8 @@
+## 0. nest.cli 설치
+```
+npm i -g @nestjs/cli
+```
+
 ## 1. class-validator, class-transformer 설치 및 적용
 * 타입의 유효성 검사 : class-validator
 * 타입 자동 변환 기능 : class-transformer
