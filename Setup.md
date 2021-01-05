@@ -1,0 +1,43 @@
+## 1. class-validator, class-transformer 설치 및 적용
+* 타입의 유효성 검사 : class-validator
+* 타입 자동 변환 기능 : class-transformer
+
+#### 설치방법
+```
+npm i --save class-validator class-transformer
+```
+#### 적용방법 1 (entity에 적용)
+``` typescript
+import { IsString, IsNumber } from 'class-validator';
+@IsString()
+readonly title: string;
+
+@IsNumber()
+readonly year: number;
+
+@IsString({ each: true })
+readonly genres: string[];
+```
+#### 적용방법 2 (app에 전역파이프 적용)
+``` typescript
+import { ValidationPipe } from '@nestjs/common';
+
+app.useGlobalPipes(new ValidationPipe({
+    whitelist: true,            // validation을 위한 decorator가 붙어있지 않은 속성들은 제거
+    forbidNonWhitelisted: true, // whitelist 설정을 켜서 걸러질 속성이 있다면 아예 요청 자체를 막도록 (400 에러)
+    transform: true,            // 요청에서 넘어온 자료들의 형변환
+}));
+```
+
+## 2. mapped-types 설치 및 적용
+#### 설치방법
+```
+npm i @nestjs/mapped-types
+```
+#### 적용방법 1 (PartialType 사용례 : 신규 entity 작성시에 적용)
+``` typescript
+import { PartialType } from '@nestjs/mapped-types';
+import { conventionalDTO } from './create.dto';
+
+export class newDTO extends PartialType(conventionalDTO) {}
+```
