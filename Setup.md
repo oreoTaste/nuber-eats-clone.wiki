@@ -56,3 +56,16 @@ export class newDTO extends PartialType(conventionalDTO) {}
 ```
 $ npm i --save @nestjs/typeorm typeorm pg
 ```
+#### 적용방법
+```
+TypeOrmModule.forRoot({
+  type: 'postgres',
+  host: 'localhost',
+  port: 5432,
+  username: 'oreoTaste',
+  password: '1234',
+  database: 'nuber-eats',
+  synchronize: true,
+  logging: true,
+}),
+```
