@@ -72,5 +72,12 @@ TypeOrmModule.forRoot({
 ## 5. dotenv 환경설정 별도파일로 분리하기(외부파일)
 #### 설치방법
 ```
-$ npm i --save @nestjs/config
+$ npm i --save @nestjs/config cross-env
+```
+#### 적용방법
+```
+ConfigModule.forRoot({
+  isGlobal: true,
+  envFilePath: '.env',
+}),
 ```
