@@ -51,3 +51,8 @@ import { conventionalDTO } from './create.dto';
 
 export class newDTO extends PartialType(conventionalDTO) {}
 ```
+## 4. progreSQL 설치 및 적용
+#### 설치방법
+```
+$ npm i --save @nestjs/typeorm typeorm mysql
+```
