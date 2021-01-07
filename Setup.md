@@ -111,3 +111,21 @@ TypeOrmModule.forRoot({
   logging: true,
 }),
 ```
+
+## 6. 환경설정 변수 유효성 검사하기 (joi)
+#### 설치방법
+```
+$ npm i joi
+```
+#### 적용방법1
+```
+validationSchema: Joi.object({
+  NODE_ENV: Joi.string().valid('prod', 'dev').required(),
+  DB_HOST: Joi.string().required(),
+  DB_PORT: Joi.string().required(),
+  DB_USERNAME: Joi.string().required(),
+  DB_PASSWORD: Joi.string().required(),
+  DB_NAME: Joi.string().required(),
+}),
+```
+
