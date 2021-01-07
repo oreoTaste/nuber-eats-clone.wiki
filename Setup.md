@@ -57,7 +57,7 @@ export class newDTO extends PartialType(conventionalDTO) {}
 $ npm i --save @nestjs/typeorm typeorm pg
 ```
 #### 적용방법
-```
+``` typescript
 TypeOrmModule.forRoot({
   type: 'postgres',
   host: 'localhost',
@@ -81,7 +81,7 @@ $ npm i --save @nestjs/config cross-env
 "start:dev": "cross-env NODE_ENV=dev nest start --watch",
 ```
 #### 적용방법2 (app.module.ts에서)
-```
+``` typescript
 ConfigModule.forRoot({
   isGlobal: true,
   envFilePath: process.env.NODE_ENV === 'dev' ? '.env.dev' : '.dev.test',
@@ -99,7 +99,7 @@ DB_NAME = 'nuber-eats'
 ```
 
 #### 적용방법4 (app.module.ts에서)
-```
+``` typescript
 TypeOrmModule.forRoot({
   type: 'postgres',
   host: process.env.DB_HOST,
@@ -118,7 +118,7 @@ TypeOrmModule.forRoot({
 $ npm i joi
 ```
 #### 적용방법1
-```
+``` typescript
 validationSchema: Joi.object({
   NODE_ENV: Joi.string().valid('prod', 'dev').required(),
   DB_HOST: Joi.string().required(),
