@@ -69,15 +69,45 @@ TypeOrmModule.forRoot({
   logging: true,
 }),
 ```
+
 ## 5. dotenv 환경설정 별도파일로 분리하기(외부파일)
 #### 설치방법
 ```
 $ npm i --save @nestjs/config cross-env
 ```
-#### 적용방법
+#### 적용방법1 (package.json에서)
+```
+"start": "cross-env NODE_ENV=prod nest start",
+"start:dev": "cross-env NODE_ENV=dev nest start --watch",
+```
+#### 적용방법2 (app.module.ts에서)
 ```
 ConfigModule.forRoot({
   isGlobal: true,
-  envFilePath: '.env',
+  envFilePath: process.env.NODE_ENV === 'dev' ? '.env.dev' : '.dev.test',
+  ignoreEnvFile: process.env.NODE_ENV === 'prod',
+}),
+```
+
+#### 적용방법3 (.env.dev에서)
+```
+DB_HOST = 'localhost'
+DB_PORT = 5432
+DB_USERNAME = 'oreoTaste'
+DB_PASSWORD = '1234'
+DB_NAME = 'nuber-eats'
+```
+
+#### 적용방법4 (app.module.ts에서)
+```
+TypeOrmModule.forRoot({
+  type: 'postgres',
+  host: process.env.DB_HOST,
+  port: +process.env.DB_PORT,
+  username: process.env.DB_USERNAME,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  synchronize: true,
+  logging: true,
 }),
 ```
