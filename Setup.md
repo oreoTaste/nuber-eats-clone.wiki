@@ -131,7 +131,7 @@ validationSchema: Joi.object({
 ## 7. 암호화 모듈 (bcrypt)
 #### 설치방법
 ```
-$ npm i bcrypt
+$ npm i bcrypt @types/bcrypt --dev-only
 ```
 #### 적용방법
 ``` typescript
