@@ -128,4 +128,12 @@ validationSchema: Joi.object({
   DB_NAME: Joi.string().required(),
 }),
 ```
+## 7. 암호화 모듈 (bcrypt)
+#### 설치방법
+```
+$ npm i bcrypt
+```
+#### 적용방법
+``` typescript
 
+```
