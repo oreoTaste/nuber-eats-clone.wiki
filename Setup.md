@@ -135,5 +135,14 @@ $ npm i bcrypt @types/bcrypt --dev-only
 ```
 #### 적용방법
 ``` typescript
-
+@BeforeInsert()
+async hasPassword(): Promise<void> {
+  this.password = await bcrypt.hash(this.password, 10);
+}
+```
+## 8. 웹토큰 모듈(jsonwebtoken)
+#### 설치방법
+```
+$ npm install jsonwebtoken
+$ npm i @types/jsonwebtoken --only-dev (typescript용)
 ```
