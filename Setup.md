@@ -146,3 +146,14 @@ async hasPassword(): Promise<void> {
 $ npm install jsonwebtoken
 $ npm i @types/jsonwebtoken --only-dev (typescript용)
 ```
+## 9. UUID 모듈
+#### 설치방법
+```
+$ npm i uuid
+```
+
+#### 적용방법
+``` typescript
+import { v4 as uuidv4 } from 'uuid';
+uuidv4();
+```
