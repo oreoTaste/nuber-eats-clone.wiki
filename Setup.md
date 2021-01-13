@@ -157,3 +157,37 @@ $ npm i uuid
 import { v4 as uuidv4 } from 'uuid';
 uuidv4();
 ```
+## 10. got 모듈
+#### 설치방법
+```
+$ npm i got
+```
+#### 적용방법 (fetch혹은 ajax와 유사함)
+``` typescript
+import got from 'got';
+await got(`https://api.mailgun.net/v3/${this.options.domain}/messages`, {
+  headers: {
+    Authorization: `BASIC ${Buffer.from(
+      `api:${this.options.apiKey}`,
+    ).toString('base64')}`,
+  },
+  method: 'POST',
+  body: form,
+});
+```
+## 11. form-data 모듈
+#### 설치방법
+```
+$ npm i form-data
+```
+
+#### 적용방법
+``` typescript
+import * as FormData from 'form-data';
+const form = new FormData();
+form.append('from', `YK <mailgun@${this.options.domain}>`);
+to.forEach((el) => form.append('to', el));
+form.append('subject', subject);
+form.append('template', content);
+variables.forEach((el) => form.append(el.key, el.value));
+```
